@@ -9,6 +9,8 @@ public class App {
         double num1 = scanner.nextDouble();
         System.out.print("2つ目の数字を入力してください");
         double num2 = scanner.nextDouble();
+        System.out.print("3つ目の数字を入力してください");
+        double num3 = scanner.nextDouble();
 
         System.out.print("演算子を入力してください (+, -, *, /): ");
         String operator = scanner.next();
@@ -17,13 +19,17 @@ public class App {
 
         switch (operator) {
             case "+":
-                result = num1 + num2;
+                result = num1 + num2 + num3;
                 break;
             case "-":
-                result = num1 - num2;
+                result = num1 - num2 - num3;
+                if (num2 == 0 && num3 == 0) {
+                    System.out.println("エラー: 0を引くことはできません。");
+                    return;
+                }
                 break;
             case "*":
-                result = num1 * num2;
+                result = num1 * num2 * num3;
                 break;
             case "/":
                 if (num2 == 0) {
